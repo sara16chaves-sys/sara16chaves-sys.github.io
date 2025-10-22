@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brighton Nick Cave Playlist Walk</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<style>
+  body { margin:0; font-family: Arial, sans-serif; background: #111; color: #eee; }
+  #map { height: 100vh; }
+  .popup-content { max-width: 250px; }
+  a { color: #ff5555; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+var map = L.map('map').setView([50.8225, -0.1372], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+var stops = [
+  {
+    name: "Brighton Station / Trafalgar Street",
+    coords: [50.8283, -0.1395],
+    song: "https://www.youtube.com/watch?v=LnHoqHscTKE",
+    quote: "Start the journey where stories and streets converge."
+  },
+  {
+    name: "The Lanes",
+    coords: [50.8228, -0.1401],
+    song: "https://www.youtube.com/watch?v=T0spQCw35D4",
+    quote: "Narrow alleys, hidden courtyards – Brighton’s ghostly heartbeat."
+  },
+  {
+    name: "West Pier",
+    coords: [50.8196, -0.1360],
+    song: "https://www.youtube.com/watch?v=-9_WVhF5JKE",
+    quote: "Ruins and melancholy. Beauty even in decay."
+  },
+  {
+    name: "Brighton Palace Pier",
+    coords: [50.8165, -0.1366],
+    song: "https://www.youtube.com/watch?v=RrxePKps87k",
+    quote: "Neon chaos, carnival life — the theater of human desire."
+  },
+  {
+    name: "Oxfam Bookshop, Hove",
+    coords: [50.8301, -0.1774],
+    song: "https://www.youtube.com/watch?v=cfKYImFP_Pw",
+    quote: "Cave’s books, fragments of a mind, waiting for discovery."
+  },
+  {
+    name: "Ovingdean Gap",
+    coords: [50.8158, -0.0915],
+    song: "https://www.youtube.com/watch?v=O7tfTBtpR0E",
+    quote: "Silence, grief, horizon — the sea holds everything."
+  },
+  {
+    name: "North Laine / Basketmakers Arms",
+    coords: [50.8241, -0.1452],
+    song: "https://www.youtube.com/watch?v=-DQT_R2VMJQ",
+    quote: "Reflection and return — Brighton’s contradictions alive."
+  }
+];
+
+stops.forEach(function(stop) {
+  var marker = L.marker(stop.coords).addTo(map);
+  marker.bindPopup(
+    `<div class="popup-content">
+      <h3>${stop.name}</h3>
+      <p>${stop.quote}</p>
+      <p>🎵 <a href="${stop.song}" target="_blank">Listen on YouTube</a></p>
+    </div>`
+  );
+});
+</script>
+</body>
+</html>
